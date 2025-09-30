@@ -3,11 +3,14 @@ import { RecursiveCharacterTextSplitter } from "langchain/text_splitter";
 import { ChatOpenAI, OpenAIEmbeddings } from "@langchain/openai";
 import { MemoryVectorStore } from "langchain/vectorstores/memory";
 // In-memory registry of vector stores per document ID
+
+
 const stores = new Map(); // docId -> MemoryVectorStore
 function getEmbeddingModel() {
   // If using OpenAI-compatible endpoint, set OPENAI_BASE_URL in env
   return new OpenAIEmbeddings({ model: "text-embedding-3-small" });
 }
+
 export async function ingestPdfToStore(filePath, docId) {
   const loader = new PDFLoader(filePath, { splitPages: false });
   const docs = await loader.load();
