@@ -23,6 +23,9 @@ export async function POST(req) {
   await fs.mkdir(uploadsDir, { recursive: true });
   const arrayBuffer = await file.arrayBuffer();
   const filePath = path.join(uploadsDir, `${docId}.pdf`);
+  console.log("FILEEEEEE",filePath);
+  console.log("DOCIDDDDD",docId);
+  
   await fs.writeFile(filePath, Buffer.from(arrayBuffer));
   await ingestPdfToStore(filePath, docId);
   return NextResponse.json({ ok: true, docId });
